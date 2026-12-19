@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf2f7;
+    color: #222;
+}
+
+header {
+    background: #153c75;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.search-box {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid gray;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    background: #153c75;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #245da5;
+}
+
+.marksheet {
+    display: none;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border: 4px double #153c75;
+}
+
+.marksheet h2,
+.marksheet h3 {
+    text-align: center;
+    color: #153c75;
+    margin: 12px 0;
+}
+
+.sample {
+    text-align: center;
+    color: gray;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #555;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #153c75;
+    color: white;
+}
+
+#backlog-box {
+    border: 2px solid red;
+    background: #ffe5e5;
+    color: red;
+    padding: 15px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+#backlog-box h3 {
+    color: red;
+}
+
+#backlog {
+    font-weight: bold;
+}
+
+#final-result {
+    font-weight: bold;
+}
+
+#error {
+    color: red;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .marksheet {
+        padding: 10px;
+    }
+
+    th, td {
+        padding: 6px;
+        font-size: 12px;
+    }
+}
+
+@media print {
+    .search-box, button {
+        display: none;
+    }
+
+    header {
+        background: white;
+        color: black;
+    }
+
+    .marksheet {
+        border-color: black;
+    }
+}
