@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
 
     <title>RGPV Result Portal</title>
     <link rel="stylesheet" href="style.css">
@@ -11,96 +11,131 @@
 
 <body>
 
-    <header>
-        <h1>RGPV BHOPAL</h1>
-        <h2>Chameli Devi Group of Institutions</h2>
-        <p>Student Result Portal</p>
-    </header>
+<header>
+    <h1>RGPV BHOPAL</h1>
+    <h2>Chameli Devi Group of Institutions</h2>
+    <p>Student Result Portal</p>
+</header>
 
-    <div class="search-box">
-        <h2>Semester Result</h2>
+<div class="search-box">
 
-        <input type="text" id="roll"
-        placeholder="Enter Roll Number">
+    <h2>Semester Result</h2>
 
-        <button onclick="checkResult()">
-            Check Result
-        </button>
+    <input type="text" id="roll"
+           placeholder="Enter Roll Number">
 
-        <p id="error"></p>
+    <button onclick="checkResult()">
+        Check Result
+    </button>
+
+    <button onclick="resetResult()">
+        Reset
+    </button>
+
+    <p id="error"></p>
+
+</div>
+
+<div class="marksheet" id="result">
+
+    <h2>Student Marksheet</h2>
+
+    <table class="details">
+
+        <tr>
+            <th>Name</th>
+            <td id="name"></td>
+        </tr>
+
+        <tr>
+            <th>Roll No.</th>
+            <td id="rollno"></td>
+        </tr>
+
+        <tr>
+            <th>Course</th>
+            <td>B.Tech</td>
+        </tr>
+
+        <tr>
+            <th>Branch</th>
+            <td>CSE</td>
+        </tr>
+
+        <tr>
+            <th>Semester</th>
+            <td>2nd</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td>Regular</td>
+        </tr>
+
+        <tr>
+            <th>Center No.</th>
+            <td>0832</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Subject Code</th>
+                <th>Theory</th>
+                <th>Practical</th>
+                <th>Grade</th>
+                <th>Grade Point</th>
+            </tr>
+        </thead>
+
+        <tbody id="table-body"></tbody>
+
+    </table>
+
+    <h3>Result Summary</h3>
+
+    <table>
+
+        <tr>
+            <th>2nd Sem SGPA</th>
+            <td id="sgpa"></td>
+        </tr>
+
+        <tr>
+            <th>CGPA</th>
+            <td id="cgpa"></td>
+        </tr>
+
+        <tr>
+            <th>Result</th>
+            <td id="final-result"></td>
+        </tr>
+
+    </table>
+
+    <div id="grace-box">
+        <h3>Grace Marks Details (#)</h3>
+        <p id="grace"></p>
     </div>
 
-    <div class="marksheet" id="result">
-
-        <h2>Student Marksheet</h2>
-        <p class="sample">Sample Result</p>
-
-        <div class="details">
-            <p><b>Name:</b> <span id="name"></span></p>
-            <p><b>Roll No:</b> <span id="rollno"></span></p>
-            <p><b>Course:</b> B.Tech</p>
-            <p><b>Branch:</b> CSE</p>
-            <p><b>Semester:</b> 2nd</p>
-            <p><b>Status:</b> Regular</p>
-            <p><b>Center No:</b> 0832</p>
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Subject Code</th>
-                    <th>Max Marks</th>
-                    <th>Marks</th>
-                    <th>Grade</th>
-                    <th>Grade Point</th>
-                </tr>
-            </thead>
-
-            <tbody id="table-body"></tbody>
-        </table>
-
-        <h3>Result Summary</h3>
-
-        <table>
-            <tr>
-                <th>Total</th>
-                <td id="total"></td>
-            </tr>
-            <tr>
-                <th>Percentage</th>
-                <td id="percentage"></td>
-            </tr>
-            <tr>
-                <th>1st Sem SGPA</th>
-                <td id="first"></td>
-            </tr>
-            <tr>
-                <th>2nd Sem SGPA</th>
-                <td id="sgpa"></td>
-            </tr>
-            <tr>
-                <th>CGPA</th>
-                <td id="cgpa"></td>
-            </tr>
-            <tr>
-                <th>Result</th>
-                <td id="final-result"></td>
-            </tr>
-        </table>
-
-        <div id="backlog-box">
-            <h3>Backlog Subjects</h3>
-            <p id="backlog"></p>
-        </div>
-
-        <button onclick="window.print()">
-            Print Marksheet
-        </button>
-
+    <div id="backlog-box">
+        <h3>Backlog Subjects</h3>
+        <p id="backlog"></p>
     </div>
 
-    <script src="results.js"></script>
-    <script src="script.js"></script>
+    <button onclick="window.print()">
+        Print Marksheet
+    </button>
+
+</div>
+
+<script src="results.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>

@@ -1,93 +1,104 @@
 function checkResult() {
-
-    let roll = document.getElementById("roll")
+    const roll = document.getElementById("roll")
         .value.trim().toUpperCase();
 
-    let student = students.find(
-        s => s.roll === roll
-    );
+    const resultBox = document.getElementById("result");
+    const error = document.getElementById("error");
 
-    let result = document.getElementById("result");
-    let error = document.getElementById("error");
+    resultBox.style.display = "none";
+    error.innerText = "";
 
-    if (!student) {
-
-        error.innerText = "Invalid Roll Number";
-        result.style.display = "none";
-
+    if (roll === "") {
+        error.innerText = "Please enter your roll number.";
         return;
     }
 
-    error.innerText = "";
-    result.style.display = "block";
-
-    document.getElementById("name")
-        .innerText = student.name;
-
-    document.getElementById("rollno")
-        .innerText = student.roll;
-
-    document.getElementById("total")
-        .innerText = student.total + " / 500";
-
-    document.getElementById("percentage")
-        .innerText = student.percentage.toFixed(2) + "%";
-
-    document.getElementById("first")
-        .innerText = student.firstSGPA.toFixed(2);
-
-    document.getElementById("sgpa")
-        .innerText = student.sgpa.toFixed(2);
-
-    document.getElementById("cgpa")
-        .innerText = student.cgpa.toFixed(2);
-
-    let finalResult = document.getElementById("final-result");
-
-    finalResult.innerText = student.result;
-
-    if (student.result === "FAIL") {
-        finalResult.style.color = "red";
-    } else {
-        finalResult.style.color = "green";
-    }
-
-    let table = document.getElementById("table-body");
-
-    table.innerHTML = "";
-
-    let failedSubjects = [];
-
-    student.subjects.forEach(function(sub) {
-
-        let color = sub.grade === "F" ? "red" : "black";
-
-        table.innerHTML += `
-            <tr style="color:${color}">
-                <td>${sub.code}</td>
-                <td>100</td>
-                <td>${sub.marks}</td>
-                <td>${sub.grade}</td>
-                <td>${sub.gp}</td>
-            </tr>
-        `;
-
-        if (sub.grade === "F") {
-            failedSubjects.push(sub.code);
-        }
+    const student = students.find(function (s) {
+        return s.roll.toUpperCase() === roll;
     });
 
-    let box = document.getElementById("backlog-box");
-
-    if (failedSubjects.length > 0) {
-
-        box.style.display = "block";
-
-        document.getElementById("backlog")
-            .innerText = failedSubjects.join(", ");
-
-    } else {
-
-        box.style.display = "none";
+    if (!student) {
+        error.innerText = "Roll number not found.";
+        return;
     }
+
+    document.getElementById("name").innerText = student.name;
+    document.getElementById("rollno").innerText = student.roll;
+
+    const table = document.getElementById("table-body");
+    table.innerHTML = "";
+
+    let graceList = [];
+    let backlogList = [];
+
+    student.subjects.forEach(function (s) {
+        let theory = s.marks;
+        let practical = s.practical;
+        let grade = s.grade;
+
+        if (s.theoryGrace) {
+            theory += "#";
+            graceList.push(s.code + " - Theory");
+        }
+
+        if (s.practicalGrace) {
+            practical += "#";
+            graceList.push(s.code + " - Practical");
+        }
+
+        if (s.theoryFail) {
+            backlogList.push(s.code + " - Theory");
+        }
+
+        if (s.practicalFail) {
+            backlogList.push(s.code + " - Practical");
+        }
+
+        if ((s.theoryGrace || s.practicalGrace) &&
+            grade !== "F") {
+            grade += "#";
+        }
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${s.code}</td>
+            <td>${theory}</td>
+            <td>${practical}</td>
+            <td>${grade}</td>
+            <td>${s.gp}</td>
+        `;
+
+        table.appendChild(row);
+    });
+
+    document.getElementById("sgpa").innerText =
+        Number(student.sgpa).toFixed(2);
+
+    // First semester SGPA is not available in this data.
+    document.getElementById("cgpa").innerText = "N/A";
+
+    const finalResult = document.getElementById("final-result");
+    finalResult.innerText = student.result;
+
+    finalResult.className =
+        student.result === "FAIL" ? "fail" : "pass";
+
+    document.getElementById("grace").innerText =
+        graceList.length > 0 ? graceList.join(", ") : "None";
+
+    document.getElementById("backlog").innerText =
+        backlogList.length > 0 ? backlogList.join(", ") : "None";
+
+    resultBox.style.display = "block";
+}
+
+function resetResult() {
+    document.getElementById("roll").value = "";
+    document.getElementById("error").innerText = "";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("table-body").innerHTML = "";
+    document.getElementById("grace").innerText = "";
+    document.getElementById("backlog").innerText = "";
+    document.getElementById("roll").focus();
 }
